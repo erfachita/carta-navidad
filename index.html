@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lista de regalos de Aless</title>
+<meta name="claude:search" content="Catálogo navideño animado con una lista de regalos para elegir, presentado por un personaje 3D con forma de regalo. Cada regalo tiene su vídeo en bucle, detalles y precio orientativo. Estilo festivo en rojo y dorado con nieve, parecido a una carta a los Reyes o una wishlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#c8182e;--deep:light-dark(#7d0f2a,#3a0716);--bg:light-dark(#fff6e8,#1d0410);--card:light-dark(#ffffff,#2b0a18);--ink:light-dark(#2a0616,#fff1e0);--soft:light-dark(#6b3a46,#e8c9cf);--gold:#f3c03f;--green:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.lucky{font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;letter-spacing:.5px;line-height:1.05;margin:0}
+video{display:block;width:100%;height:auto;background:#8c1230}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{position:relative;background:radial-gradient(circle at 50% 35%,#d8283f,#7d0f2a 60%,#3a0716);color:#fff;overflow:hidden;padding:28px 16px 40px}
+.lights{display:flex;justify-content:space-between;position:absolute;inset:0 0 auto;padding:0 6px;pointer-events:none}
+.lights i{width:12px;height:18px;border-radius:50%;margin-top:6px;animation:blink 1.2s infinite alternate}
+.lights i:nth-child(3n){background:#ff4d5e;box-shadow:0 0 12px #ff4d5e}.lights i:nth-child(3n+1){background:#ffd34d;box-shadow:0 0 12px #ffd34d;animation-delay:.4s}.lights i:nth-child(3n+2){background:#4dd2ff;box-shadow:0 0 12px #4dd2ff;animation-delay:.8s}
+@keyframes blink{to{opacity:.35}}
+.hwrap{max-width:1000px;margin:0 auto;display:grid;gap:20px;align-items:center;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.hwrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hero h1{font-size:clamp(44px,11vw,76px);text-shadow:0 5px 0 #2a0616;margin-top:18px}
+.hero h1 span{color:var(--gold);display:block}
+.tag{display:inline-block;background:var(--green);border:3px solid #fff;border-radius:999px;padding:4px 16px;font-weight:900;margin:14px 0 6px}
+.bubble{background:#fff;color:#2a0616;border-radius:22px;padding:16px 18px;font-size:18px;position:relative;margin-top:12px;box-shadow:0 6px 0 #2a061633;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both .3s}
+.bubble::after{content:"";position:absolute;left:36px;bottom:-14px;border:14px solid transparent;border-top-color:#fff;border-bottom:0}
+.bubble b{color:var(--red)}
+.hvid{border-radius:28px;overflow:hidden;border:5px solid var(--gold);box-shadow:0 18px 40px #0007;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(-1deg)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,110vh)}}
+</style>
+<header class="hero">
+  <div class="lights" id="lights"></div>
+  <div class="snow" id="snow"></div>
+  <div class="hwrap">
+    <div>
+      <h1>Carta de Navidad <span>de Aless</span></h1>
+      <div class="tag">Lista de regalos · Navidad 2026</div>
+      <div class="bubble">¡Hola mamá, hola hermana! Soy <b>Regalín</b> y os presento la lista de regalos de Aless. Hay cosas <b>baratas</b>, así que podéis coger <b>varias</b>, no solo una.</div>
+    </div>
+    <div class="hvid"><video src="clips/regalin.mp4" poster="clips/regalin.jpg" autoplay muted loop playsinline></video></div>
+  </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--deep);display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+.nav a{flex:none;color:#fff;text-decoration:none;font-weight:900;font-size:14px;padding:8px 14px;border-radius:999px;background:#ffffff1f;min-height:40px;display:flex;align-items:center}
+.nav a:focus-visible{outline:3px solid var(--gold)}
+</style>
+<nav class="nav" id="nav"></nav>
+
+<style>
+main{max-width:1000px;margin:0 auto;padding:26px 16px 10px;display:grid;gap:26px}
+.gift{background:var(--card);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);box-shadow:0 10px 0 #7d0f2a22,0 18px 40px #0000001a;border:4px solid var(--gold);opacity:0;transform:translateY(30px) scale(.97);transition:.6s cubic-bezier(.2,1.3,.4,1)}
+.gift.in{opacity:1;transform:none}
+@media(min-width:760px){.gift{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.gift:nth-child(even) .gv{order:2}}
+.gv{position:relative}
+.num{position:absolute;top:12px;left:12px;background:var(--gold);color:#2a0616;font:22px "Luckiest Guy";border-radius:50%;width:48px;height:48px;display:grid;place-items:center;border:3px solid #fff}
+.price{position:absolute;top:10px;right:10px;width:104px;height:104px;display:grid;place-items:center;text-align:center;background:#ffd23f;clip-path:polygon(50% 0,61% 13%,77% 6%,80% 23%,96% 26%,90% 42%,100% 55%,87% 65%,91% 82%,74% 83%,66% 99%,50% 90%,34% 99%,26% 83%,9% 82%,13% 65%,0 55%,10% 42%,4% 26%,20% 23%,23% 6%,39% 13%);color:var(--red);font:26px/1 "Luckiest Guy";animation:wob 2.4s ease-in-out infinite}
+.price small{display:block;font:900 11px Nunito;color:#2a0616;margin-top:3px}
+@keyframes wob{50%{transform:rotate(8deg) scale(1.06)}}
+.gt{padding:20px 20px 24px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.gt h2{font-size:clamp(32px,7vw,44px);color:var(--red)}
+:root[data-theme=dark] .gt h2{color:#ff6b7d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gt h2{color:#ff6b7d}}
+.gt p{margin:0;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--c,#3d8bfd);color:#fff;font-weight:900;font-size:14px;padding:6px 13px;border-radius:999px}
+.key{background:#e31b2d;color:#fff;border-radius:16px;padding:12px 14px;font-weight:800}
+.key b{font-weight:900}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:14px;background:var(--deep);color:#fff;font-weight:900;text-decoration:none;font-size:15px}
+.links a:focus-visible{outline:3px solid var(--gold)}
+</style>
+<main id="list"></main>
+
+<style>
+.end{margin-top:30px;background:radial-gradient(circle at 50% 30%,#d8283f,#7d0f2a 65%,#3a0716);color:#fff;text-align:center;padding:30px 16px 46px;position:relative;overflow:hidden}
+.end h2{font-size:clamp(48px,13vw,92px);text-shadow:0 6px 0 #2a0616}
+.end h2 span{color:var(--gold)}
+.end .ev{max-width:380px;margin:18px auto 0;border-radius:28px;overflow:hidden;border:5px solid var(--gold)}
+.end p{max-width:520px;margin:16px auto 0;font-size:18px}
+</style>
+<footer class="end">
+  <div class="snow" id="snow2"></div>
+  <h2>¡Feliz <span>Navidad!</span></h2>
+  <div class="ev"><video src="clips/fiesta.mp4" poster="clips/fiesta.jpg" autoplay muted loop playsinline></video></div>
+  <p>Gracias por leer hasta aquí. Elegid lo que queráis… ¡pero sin repetir regalo entre vosotras!</p>
+</footer>
+
+<script>
+{
+const G = [
+  {id:'raton', t:'Ratón + teclado', v:'raton', price:['29,99 €','EL RATÓN'],
+   p:'Los usa todos los días, así que es un regalo que va a aprovechar seguro.',
+   chips:[['HyperX Pulsefire Haste 2','#16161a'],['Royal Kludge R75','#3fa9d6'],['Uso diario','#1f9d55']],
+   links:[['Ver el ratón','https://www.pccomponentes.com/hyperx-pulsefire-haste-2-raton-gaming-rgb-26000-dpi-negro'],['Ver el teclado','https://www.coolmod.com/royal-kludge-rkr75-iso-es-hot-swappable-switch-silver-speed/']]},
+  {id:'oneblade', t:'Philips OneBlade Pro', v:'oneblade',
+   p:'Una sola máquina que recorta, perfila y afeita. Está pensada para cortar el pelo y no la piel, así que no irrita.',
+   chips:[['Recorta · perfila · afeita','#8aa81f'],['No irrita la piel','#1f9d55'],['En seco o en la ducha','#3d8bfd'],['Peine con varias longitudes','#9b5de5']]},
+  {id:'creatina', t:'Creatina + suplementos', v:'creatina', price:['~30 €','EL BOTE'],
+   p:'En su gimnasio de Chauchina la tenéis a buen precio, unos 30 € el bote. Los suplementos, los que queráis.',
+   key:'<b>Importante:</b> la creatina tiene que ser <b>sin sabor</b> y de <b>500 gramos</b>.',
+   chips:[['Gym de Chauchina','#3d8bfd'],['Suplementos a elegir','#9b5de5']]},
+  {id:'neceser', t:'Neceser de viaje', v:'neceser',
+   p:'Para la ducha, cómodo y que venga con sus botes. El que tiene ahora es muy básico: no trae botes y no está hecho para viajar.',
+   chips:[['De viaje','#2ec4b6'],['Para la ducha','#3d8bfd'],['Con botes incluidos','#e94e9b']]},
+  {id:'eleccion', t:'Cartera + colonia', v:'eleccion',
+   p:'Una cartera buena y una colonia. Aquí elegís vosotras.',
+   chips:[['¡Elegís vosotras!','#e31b2d']]},
+  {id:'futbol', t:'Extra: decoración futbolera', v:'futbol',
+   p:'Podéis decorar los regalos con cosas de cartas de fútbol. ¡Tiene una colección muy grande, que no se os olvide!',
+   chips:[['Cartas de fútbol','#1f9d55'],['Para envolver los regalos','#f39c12']]},
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('list').innerHTML = G.map((g,i) => `
+<article class="gift" id="${g.id}">
+  <div class="gv"><video src="clips/${g.v}.mp4" poster="clips/${g.v}.jpg" muted loop playsinline preload="metadata"></video>
+    <div class="num">${i===G.length-1?'+':i+1}</div>
+    ${g.price?`<div class="price"><div>${esc(g.price[0])}<small>${esc(g.price[1])}</small></div></div>`:''}
+  </div>
+  <div class="gt">
+    <h2>${esc(g.t)}</h2>
+    <p>${esc(g.p)}</p>
+    ${g.key?`<div class="key">${g.key}</div>`:''}
+    <div class="chips">${g.chips.map(c=>`<span style="--c:${c[1]}">${esc(c[0])}</span>`).join('')}</div>
+    ${g.links?`<div class="links">${g.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join('')}</div>`:''}
+  </div>
+</article>`).join('');
+document.getElementById('nav').innerHTML = G.map(g=>`<a href="#${g.id}">${esc(g.t.replace('Extra: ',''))}</a>`).join('');
+document.getElementById('lights').innerHTML = '<i></i>'.repeat(16);
+for (const id of ['snow','snow2']) {
+  const el = document.getElementById(id); let h='';
+  for (let i=0;i<40;i++){const s=3+Math.random()*6; h+=`<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*12}s"></i>`;}
+  el.innerHTML = h;
+}
+const io = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target.querySelector('video');
+  if (e.isIntersecting) { e.target.classList.add('in'); v && v.play().catch(()=>{}); }
+  else v && v.pause();
+}), {threshold:.25});
+document.querySelectorAll('.gift').forEach(a => io.observe(a));
+}
+</script>
+</body></html>
